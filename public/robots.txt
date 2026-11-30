@@ -1,2 +1,4 @@
 User-agent: *
 Allow: /
+
+Sitemap: https://silk.bzbb.dev/sitemap.xml
