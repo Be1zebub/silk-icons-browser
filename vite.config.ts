@@ -4,6 +4,7 @@ import path from 'node:path';
 
 import { defineConfig, type Plugin } from 'vite';
 import { svelte } from '@sveltejs/vite-plugin-svelte';
+import { silkSeo } from './vite-plugin-seo';
 
 const root = process.cwd();
 
@@ -71,7 +72,7 @@ export default defineConfig({
   // Relative asset paths, so the build works from a domain root and from a
   // sub path (Cloudflare Pages projects, GitHub Pages, a preview branch).
   base: './',
-  plugins: [silkAssets(), svelte()],
+  plugins: [silkAssets(), silkSeo(root), svelte()],
   server: {
     host: true,
     port: 5178,

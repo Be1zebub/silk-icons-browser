@@ -314,6 +314,8 @@
 		)
 	}
 
+	const DEFAULT_TITLE =
+		"Silk Icons Browser - Search & Copy 1,010 FamFamFam 16x16 Icons"
 	const entry = $derived<IconDoc | null>(selected)
 
 	// Keep the toast clear of the related strip.
@@ -322,6 +324,31 @@
 			"--toast-offset",
 			entry ? "4.25rem" : "1.25rem",
 		)
+	})
+
+	$effect(() => {
+		const trimmed = catalogState.query.trim()
+		if (selectedName) {
+			document.title = `${selectedName} - Silk Icons Browser`
+			return
+		}
+		if (trimmed) {
+			document.title = `${trimmed} - Silk Icons Browser`
+			return
+		}
+		if (catalogState.category !== "all") {
+			const catLabel =
+				catalogState.category === "popular"
+					? "Popular"
+					: catalogState.category === "recent"
+						? "Recent"
+						: (catalogState.categories.find(
+								(item) => item.id === catalogState.category,
+							)?.label ?? catalogState.category)
+			document.title = `${catLabel} Icons - Silk Icons Browser`
+			return
+		}
+		document.title = DEFAULT_TITLE
 	})
 </script>
 
@@ -422,6 +449,17 @@
 	</div>
 
 	<main class="results">
+		<h1 class="sr-only">
+			Silk Icons Browser - Search 1,010 FamFamFam 16x16 Icons
+		</h1>
+		<p class="sr-only">
+			Fast, keyboard-driven browser for all {catalogState.total.toLocaleString("en-US")} FamFamFam Silk 16x16 pixel PNG icons by Mark James (CC BY 2.5). Search across {catalogState.categories.length} categories, inspect at 16px to 48px, and copy icon names, .silk CSS classes, sprite background-position rules, or PNG images.
+		</p>
+		<nav class="sr-only" aria-label="Silk icon categories">
+			{#each catalogState.categories as category (category.id)}
+				<a href={`?cat=${category.id}`}>{category.label}</a>
+			{/each}
+		</nav>
 		<div class="statusbar">
 			<p class="status">
 				{#if hasQuery}

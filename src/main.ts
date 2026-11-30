@@ -8,4 +8,7 @@ if (!target) {
 	throw new Error("Missing #app mount node")
 }
 
+// Replace build-time SEO fallback content before mounting the interactive app.
+target.replaceChildren()
+
 export default mount(Root, { target })
